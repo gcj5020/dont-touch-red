@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Don't Touch Red</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <h1 class="title">DON'T TOUCH <span>RED</span></h1>
+        <p class="tagline">
+          Survive as long as you can. Whatever you do, don't touch red.
+        </p>
+      </header>
+
+      <div class="hud">
+        <div class="hud-item">
+          <span class="hud-label">Time</span>
+          <span id="time" class="hud-value">0.00</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">Level</span>
+          <span id="level" class="hud-value">1</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">Best</span>
+          <span id="best" class="hud-value">0.00</span>
+        </div>
+        <button id="sound-btn" class="sound-btn" type="button" aria-pressed="true" aria-label="Sound on">
+          Sound On
+        </button>
+      </div>
+
+      <div class="stage" id="stage">
+        <canvas id="game"></canvas>
+        <div id="effect-hud" class="effect-hud"></div>
+        <p id="pickup-toast" class="pickup-toast" aria-live="polite"></p>
+        <div id="banner" class="banner" aria-hidden="true"></div>
+        <div id="death-flash" class="death-flash"></div>
+        <div id="joystick" class="joystick hidden">
+          <div class="joystick-base"></div>
+          <div id="joystick-knob" class="joystick-knob"></div>
+        </div>
+
+        <div id="overlay" class="overlay">
+          <div id="menu-panel" class="panel">
+            <p class="panel-hint desktop-hint">Use WASD or Arrow Keys to move</p>
+            <p class="panel-hint mobile-hint">Drag on the game area to move</p>
+            <button id="start-btn" class="btn" type="button">Start Game</button>
+          </div>
+
+          <div id="gameover-panel" class="panel hidden">
+            <h2 class="gameover-title">GAME OVER</h2>
+            <p class="result">
+              You survived <span id="final-time">0.00</span>s
+            </p>
+            <p class="result muted">
+              Best time <span id="final-best">0.00</span>s
+            </p>
+            <button id="again-btn" class="btn" type="button">Play Again</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>
